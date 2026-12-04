@@ -267,6 +267,14 @@
     :root { --hdr: 88px; }
     @media (max-width: 700px) { :root { --hdr: 68px; } }
     .bg-frame { inset: auto; top: var(--hdr); left: 50%; transform: translateX(-50%); height: calc(100% - var(--hdr)); width: min(100%, calc((100vh - var(--hdr)) * 2.05)); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); }
+
+    /* Promo clip: widescreen on computers/landscape, vertical on portrait phones */
+    .promo-video { display: block; width: 100%; max-width: 760px; margin: 1.8rem 0 0; border-radius: 8px; border: 1px solid var(--border); background: #000; }
+    .promo-tall { display: none; max-width: 360px; }
+    @media (max-width: 700px) and (orientation: portrait) {
+      .promo-wide { display: none; }
+      .promo-tall { display: block; }
+    }
   </style>
 </head>
 <body>
@@ -300,6 +308,23 @@
         <a href="https://agorabroadcasting.com/watch.html" class="btn reveal" style="animation-delay: 1.3s;">Watch Now</a>
       </div>
       <p class="hero-link reveal" style="animation-delay: 1.5s;">Want a station of your own? <a href="#get-station">Get started &rarr;</a></p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="promo" aria-labelledby="promo-title">
+    <div class="container">
+      <div class="section-eyebrow">See It</div>
+      <h2 class="section-title" id="promo-title">Agora in 30 Seconds</h2>
+      <p class="section-lead">A quick look at Agora Broadcasting Network, and at getting a station of your own.</p>
+      <video class="promo-video promo-wide" controls playsinline preload="none" poster="media/agora-promo-30s-16x9.jpg">
+        <source src="media/agora-promo-30s-16x9.mp4" type="video/mp4">
+      </video>
+      <video class="promo-video promo-tall" controls playsinline preload="none" poster="media/agora-promo-30s-9x16.jpg">
+        <source src="media/agora-promo-30s-9x16.mp4" type="video/mp4">
+      </video>
+      <p class="section-lead" style="margin-top:1.6rem;"><a href="https://www.getyourstation.com" style="color:var(--accent-orange); text-decoration:underline;">Get your own station →</a></p>
     </div>
   </section>
 

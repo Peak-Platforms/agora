@@ -88,6 +88,10 @@
     .offair p { color: var(--text-muted); max-width: 440px; font-size: 0.95rem; }
     .offair .offair-sub { margin-top: 0.9rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); }
     .offair .btn { margin-top: 1.2rem; }
+    .offair .offair-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; filter: blur(10px) brightness(0.75); transform: scale(1.12); z-index: 0; pointer-events: none; }
+    .offair > *:not(.offair-bg) { position: relative; z-index: 1; }
+    /* On phones the 16:9 box is too short for the off-air message; let it grow while the slate shows */
+    @media (max-width: 600px) { .player-wrap:has(.offair.show) { aspect-ratio: auto; min-height: 380px; } }
 
     .note { margin-top: 1.2rem; font-size: 0.82rem; color: var(--text-faint); }
     .btn {
@@ -118,6 +122,7 @@
       <video id="player" controls playsinline muted autoplay></video>
       <div class="status" id="status" role="status">Connecting to the stream&hellip;</div>
       <div class="offair" id="offair" role="status">
+        <video class="offair-bg" id="offairBg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="media/agora-promo-8s-16x9.mp4"></video>
         <img src="agora-logo-1200px.png" alt="Agora Broadcasting Network">
         <h2>We're off the air for now</h2>
         <p>Agora Faith isn't broadcasting at the moment. This page will start playing on its own as soon as we're back.</p>
@@ -161,8 +166,16 @@
         document.getElementById('eyebrow').textContent = on ? 'Live Now' : 'Off Air';
         document.getElementById('liveDot').classList.toggle('off', !on);
       }
-      function showOffair() { status.classList.remove('show'); offair.classList.add('show'); setLabel(false); }
-      function hideOffair() { offair.classList.remove('show'); setLabel(true); if (startTimer) { clearTimeout(startTimer); startTimer = null; } }
+      var offairBg = document.getElementById('offairBg');
+      function playOffairBg() {
+        try {
+          if (!offairBg.getAttribute('src')) offairBg.setAttribute('src', offairBg.getAttribute('data-src'));
+          var p = offairBg.play(); if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
+      }
+      function pauseOffairBg() { try { offairBg.pause(); } catch (e) {} }
+      function showOffair() { status.classList.remove('show'); offair.classList.add('show'); setLabel(false); playOffairBg(); }
+      function hideOffair() { offair.classList.remove('show'); setLabel(true); pauseOffairBg(); if (startTimer) { clearTimeout(startTimer); startTimer = null; } }
 
       function showCapacity() {
         atCapacity = true;
