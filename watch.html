@@ -44,6 +44,7 @@
     main { max-width: 960px; margin: 0 auto; padding: 3rem 6vw 4rem; }
     .eyebrow { font-size: 0.7rem; letter-spacing: 0.26em; color: var(--accent-orange); text-transform: uppercase; margin-bottom: 0.7rem; }
     h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 0.6rem; }
+    .live-dot.off { background: #6d84a3; animation: none; }
     .live-dot {
       display: inline-block; width: 10px; height: 10px; border-radius: 50%;
       background: #e5484d; margin-right: 0.5rem; vertical-align: middle;
@@ -75,6 +76,19 @@
     .capacity p { color: var(--text-muted); max-width: 440px; font-size: 0.95rem; }
     .capacity .btn { margin-top: 1.4rem; }
 
+    /* Off-air slate (stream not available) */
+    .offair {
+      position: absolute; inset: 0; display: none; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 1.5rem; background: radial-gradient(ellipse at 50% 30%, #0f1b30 0%, var(--navy) 70%);
+    }
+    .offair.show { display: flex; }
+    .offair img { height: clamp(40px, 9vw, 72px); width: auto; margin-bottom: 1.2rem; opacity: 0.95; }
+    .offair h2 { font-size: clamp(1.1rem, 2.6vw, 1.6rem); font-weight: 700; margin-bottom: 0.5rem; }
+    .offair p { color: var(--text-muted); max-width: 440px; font-size: 0.95rem; }
+    .offair .offair-sub { margin-top: 0.9rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); }
+    .offair .btn { margin-top: 1.2rem; }
+
     .note { margin-top: 1.2rem; font-size: 0.82rem; color: var(--text-faint); }
     .btn {
       display: inline-block; margin-top: 2rem;
@@ -96,13 +110,20 @@
   </header>
 
   <main>
-    <div class="eyebrow">Live Now</div>
-    <h1><span class="live-dot" aria-hidden="true"></span>Agora Faith</h1>
+    <div class="eyebrow" id="eyebrow">Live Now</div>
+    <h1><span class="live-dot" id="liveDot" aria-hidden="true"></span>Agora Faith</h1>
     <p class="lead">Our faith channel, live 24/7. If the picture doesn't start on its own, press play and turn the sound on.</p>
 
     <div class="player-wrap">
       <video id="player" controls playsinline muted autoplay></video>
       <div class="status" id="status" role="status">Connecting to the stream&hellip;</div>
+      <div class="offair" id="offair" role="status">
+        <img src="agora-logo-1200px.png" alt="Agora Broadcasting Network">
+        <h2>We're off the air for now</h2>
+        <p>Agora Faith isn't broadcasting at the moment. This page will start playing on its own as soon as we're back.</p>
+        <div class="offair-sub">Checking again every few seconds</div>
+        <a class="btn" href="https://x.com/peak_platforms" target="_blank" rel="noopener">Follow updates on X</a>
+      </div>
       <div class="capacity" id="capacity" role="alert">
         <h2>We're at capacity right now</h2>
         <p>To keep the stream smooth, viewing on this page is limited. You can still watch Agora live on X.</p>
@@ -126,6 +147,8 @@
       var video    = document.getElementById('player');
       var status   = document.getElementById('status');
       var capacity = document.getElementById('capacity');
+      var offair   = document.getElementById('offair');
+      var startTimer = null;
       var hls = null;
       var retryTimer = null;
       var token = null;
@@ -134,6 +157,12 @@
 
       function showStatus(msg) { status.textContent = msg; status.classList.add('show'); }
       function hideStatus() { status.classList.remove('show'); }
+      function setLabel(on) {
+        document.getElementById('eyebrow').textContent = on ? 'Live Now' : 'Off Air';
+        document.getElementById('liveDot').classList.toggle('off', !on);
+      }
+      function showOffair() { status.classList.remove('show'); offair.classList.add('show'); setLabel(false); }
+      function hideOffair() { offair.classList.remove('show'); setLabel(true); if (startTimer) { clearTimeout(startTimer); startTimer = null; } }
 
       function showCapacity() {
         atCapacity = true;
@@ -143,6 +172,7 @@
         video.removeAttribute('src');
         video.load();
         hideStatus();
+        hideOffair();
         capacity.classList.add('show');
       }
 
@@ -192,13 +222,15 @@
       /* ---------- Player ---------- */
       function scheduleRetry() {
         if (retryTimer || atCapacity) return;
-        showStatus('The stream is unavailable right now. Retrying\u2026');
+        showOffair();
         retryTimer = setTimeout(function () { retryTimer = null; start(); }, 10000);
       }
 
       function start() {
         if (atCapacity) return;
         if (hls) { hls.destroy(); hls = null; }
+        if (startTimer) clearTimeout(startTimer);
+        startTimer = setTimeout(function () { if (video.paused || video.readyState < 3) showOffair(); }, 15000);
 
         if (window.Hls && Hls.isSupported()) {
           hls = new Hls();
@@ -224,7 +256,7 @@
         }
       }
 
-      video.addEventListener('playing', hideStatus);
+      video.addEventListener('playing', function () { hideStatus(); hideOffair(); });
 
       /* ---------- Boot: join first, then play ---------- */
       join().then(function (result) {
