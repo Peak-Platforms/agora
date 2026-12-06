@@ -88,10 +88,12 @@
     .offair p { color: var(--text-muted); max-width: 440px; font-size: 0.95rem; }
     .offair .offair-sub { margin-top: 0.9rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
     .offair .btn { margin-top: 1.2rem; }
+    .offair > .offair-tag { position: absolute; left: 0; right: 0; bottom: 1rem; text-align: center; padding: 0 1rem; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
     .offair .offair-globe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 0; opacity: 0.38; pointer-events: none; }
-    .offair > *:not(.offair-globe) { position: relative; z-index: 1; }
-    /* On phones the 16:9 box is too short for the off-air message; let it grow while the slate shows */
-    @media (max-width: 600px) { .player-wrap:has(.offair.show) { aspect-ratio: auto; min-height: 380px; } }
+    .offair > *:not(.offair-globe):not(.offair-tag) { position: relative; z-index: 1; }
+    /* While the off-air screen shows, let the box grow so the message, button and tagline all fit */
+    .player-wrap:has(.offair.show) { aspect-ratio: auto; min-height: 500px; }
+    @media (max-width: 600px) { .player-wrap:has(.offair.show) { min-height: 540px; } }
 
     .note { margin-top: 1.2rem; font-size: 0.82rem; color: var(--text-faint); }
     .btn {
@@ -128,6 +130,7 @@
         <p>Agora isn't broadcasting at the moment. This page will start playing on its own as soon as we're back.</p>
         <div class="offair-sub">Checking again every few seconds</div>
         <a class="btn" href="https://x.com/agorabroadcast" target="_blank" rel="noopener">Follow Agora on X</a>
+        <div class="offair-tag">Broadcast from anywhere. Watch from anywhere.</div>
       </div>
       <div class="capacity" id="capacity" role="alert">
         <h2>We're at capacity right now</h2>
