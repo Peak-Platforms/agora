@@ -268,6 +268,17 @@
     @media (max-width: 700px) { :root { --hdr: 68px; } }
     .bg-frame { inset: auto; top: var(--hdr); left: 50%; transform: translateX(-50%); height: calc(100% - var(--hdr)); width: min(100%, calc((100vh - var(--hdr)) * 2.05)); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); }
 
+    /* Hero: on computers the text sits left and the globe right, so the AGORA label on the globe stays visible */
+    @media (min-width: 901px) {
+      .bg-frame { transform: translateX(-50%) translateX(21vw) !important; }
+      #hero .hero-content { text-align: left; margin-left: 7vw; margin-right: auto; max-width: 46vw; }
+      #hero .hero-cta, #hero .pillars { justify-content: flex-start; }
+      .hero-overlay { background: linear-gradient(90deg, rgba(4,8,15,0.84) 0%, rgba(4,8,15,0.62) 42%, rgba(4,8,15,0.06) 72%, rgba(4,8,15,0) 100%); }
+    }
+    @media (max-width: 900px) {
+      .hero-overlay { background: linear-gradient(180deg, rgba(4,8,15,0.45) 0%, rgba(4,8,15,0.62) 100%); }
+    }
+
     /* Promo clip: widescreen on computers/landscape, vertical on portrait phones */
     .promo-video { display: block; width: 100%; max-width: 760px; margin: 1.8rem 0 0; border-radius: 8px; border: 1px solid var(--border); background: #000; }
     .promo-tall { display: none; max-width: 360px; }
@@ -293,10 +304,10 @@
   </header>
 
   <section id="hero">
-    <video class="bg-video" autoplay muted loop playsinline>
+    <video class="bg-video" muted loop playsinline preload="none">
       <source src="https://storage.googleapis.com/xsenassets/Agora%20globe.mp4" type="video/mp4">
     </video>
-    <iframe class="bg-frame" src="agora_home_globe.html" title="" aria-hidden="true" tabindex="-1"></iframe>
+    <iframe class="bg-frame" src="agora_home_globe.html?still=4" title="" aria-hidden="true" tabindex="-1"></iframe>
     <div class="bg-fallback"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
