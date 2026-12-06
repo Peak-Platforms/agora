@@ -51,6 +51,9 @@
     .nav-links { display: flex; gap: 2rem; list-style: none; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
     .nav-links a { text-decoration: none; color: var(--text-muted); transition: color 0.2s; }
     .nav-links a:hover { color: var(--accent-orange); }
+    .nav-links a.nav-apply { color: var(--navy); background: var(--accent-orange); padding: 0.55rem 1.1rem; border-radius: 999px; font-weight: 700; }
+    .nav-links a.nav-apply:hover { color: var(--navy); filter: brightness(1.1); }
+    .creator-note { margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted); }
     @media (max-width: 700px) { .nav-links { display: none; } }
 
     .nav-logo-link { display:block; line-height:0; }
@@ -299,6 +302,7 @@
         <li><a href="#mission">Mission</a></li>
         <li><a href="calling.html">Our Calling</a></li>
         <li><a href="watch.html" style="color:var(--accent-orange);">Watch Live</a></li>
+        <li><a href="/apply" class="nav-apply">Apply to Air</a></li>
       </ul>
     </div>
   </header>
@@ -319,6 +323,7 @@
         <a href="https://agorabroadcasting.com/watch.html" class="btn reveal" style="animation-delay: 1.3s;">Watch Now</a>
       </div>
       <p class="hero-link reveal" style="animation-delay: 1.5s;">Want a station of your own? <a href="#get-station">Get started &rarr;</a></p>
+      <p class="hero-link reveal" style="animation-delay: 1.6s; margin-top:0.7rem;">Have a show? <a href="/apply">Apply to air it &rarr;</a></p>
     </div>
   </section>
 
@@ -329,11 +334,11 @@
       <div class="section-eyebrow">See It</div>
       <h2 class="section-title" id="promo-title">Agora in 30 Seconds</h2>
       <p class="section-lead">A quick look at Agora Broadcasting Network, and at getting a station of your own.</p>
-      <video class="promo-video promo-wide" controls playsinline preload="none" poster="https://storage.googleapis.com/xsenassets/agora-promo-30s-16x9.jpg">
-        <source src="https://storage.googleapis.com/xsenassets/agora-promo-30s-16x9.mp4" type="video/mp4">
+      <video class="promo-video promo-wide" controls playsinline preload="none" poster="media/agora-promo-30s-16x9.jpg">
+        <source src="media/agora-promo-30s-16x9.mp4" type="video/mp4">
       </video>
-      <video class="promo-video promo-tall" controls playsinline preload="none" poster="https://storage.googleapis.com/xsenassets/agora-promo-30s-9x16.jpg">
-        <source src="https://storage.googleapis.com/xsenassets/agora-promo-30s-9x16.mp4" type="video/mp4">
+      <video class="promo-video promo-tall" controls playsinline preload="none" poster="media/agora-promo-30s-9x16.jpg">
+        <source src="media/agora-promo-30s-9x16.mp4" type="video/mp4">
       </video>
       <p class="section-lead" style="margin-top:1.6rem;"><a href="https://www.getyourstation.com" style="color:var(--accent-orange); text-decoration:underline;">Get your own station →</a></p>
     </div>
@@ -428,8 +433,9 @@
       <h2 class="section-title">Have Content? Get It Aired.</h2>
       <p class="section-lead">Agora isn't only for organizations building a station — it's a home for the storytellers, filmmakers, and ministries with something finished and ready to be seen. If you've made a film, a documentary, a teaching series, or a program with nowhere to air it, Agora's flagship channel is an outlet built for you.</p>
       <p class="section-lead" style="margin-top:1.2rem;">We're opening submissions to independent creators worldwide. Tell us about your work, and we'll be in touch about getting it scheduled on Agora.</p>
-    <p class="section-lead" style="margin-top:2rem;">Email us at <strong>kevin@peak-platforms.com</strong> to get started.</p>
-      <p class="section-lead" style="margin-top:1rem; font-size:0.85rem; color:var(--text-faint);">We'll follow up to learn more about your work before setting up delivery.</p>
+    <p class="section-lead" style="margin-top:2rem;"><a href="/apply" class="btn">Apply to Air Your Show</a></p>
+      <p class="creator-note">Every application is reviewed by a person, and nothing airs without approval. We'll follow up to learn more about your work before setting up delivery.</p>
+      <p class="section-lead" style="margin-top:1rem; font-size:0.85rem; color:var(--text-faint);">Prefer email? <a href="mailto:kevin@peak-platforms.com" style="color:inherit;">kevin@peak-platforms.com</a></p>
     </div>
   </section>
 
