@@ -206,7 +206,8 @@
     /* MODEL */
     #model { background: var(--navy-2); }
     .model-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3rem; align-items: start; }
-    @media (max-width: 800px) { .model-grid { grid-template-columns: 1fr; } }
+    .model-grid.two-ways { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 800px) { .model-grid, .model-grid.two-ways { grid-template-columns: 1fr; } }
     .phase-card { border-left: 2px solid var(--accent-orange); padding-left: 1.3rem; }
     .phase-card h4 { font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.6rem; color: var(--accent-orange); font-weight: 700; }
     .phase-card p { color: var(--text-muted); font-size: 0.9rem; font-weight: 300; }
@@ -315,7 +316,7 @@
       <a class="nav-mark nav-logo-link" href="/" aria-label="Agora Broadcasting Network home"><img class="nav-logo" src="agora-logo-1200px.png" alt="Agora Broadcasting Network" width="156" height="52"></a>
       <ul class="nav-links">
         <li><a href="#model">How It Works</a></li>
-        <li><a href="#creators">For Creators</a></li>
+        <li><a href="#director">Director</a></li>
         <li><a href="#mission">Mission</a></li>
         <li><a href="calling.html">Our Calling</a></li>
         <li><a href="watch.html" style="color:var(--accent-orange);">Watch Live</a></li>
@@ -391,8 +392,6 @@
       <p class="section-lead" style="margin-top:1.2rem;">Under Roman rule, the great Greek agoras — including the one in Athens — remained the beating heart of public life even as Rome built its own forums in the same spirit. It was in that very agora that the apostle Paul stood and reasoned daily with everyone who passed through, Jew and Greek alike.</p>
       <p class="verse">"So he reasoned in the synagogue with the Jews and the devout persons, and in the marketplace every day with those who met him."<cite><a href="https://www.biblegateway.com/passage/?search=Acts+17:17&version=WEB" target="_blank" rel="noopener" style="text-decoration:none; border-bottom:1px solid rgba(224,164,88,0.5);">Acts 17:17 (WEB)</a></cite></p>
       <p class="section-lead" style="margin-top:2rem;">Agora brings that same idea to television and the internet: a public square where people still gather, still speak, and still are heard.</p>
-      <p class="section-lead" style="margin-top:1.2rem;"><strong>Stand in the Agora.</strong> Air your show in the shared square, alongside creators from around the world. <a href="/apply" style="color:var(--accent-orange); text-decoration:underline;">Air your show →</a></p>
-      <p class="section-lead" style="margin-top:1.2rem;"><strong>Build your own square.</strong> Get a station of your own, built for those ready to be heard. <a href="https://www.getyourstation.com" style="color:var(--accent-orange); text-decoration:underline;">Get your own station →</a></p>
       <p class="section-lead" style="margin-top:1.2rem;"><a href="calling.html" style="color:var(--accent-orange); text-decoration:underline;">Read why we do this →</a></p>
     </div>
   </section>
@@ -401,21 +400,52 @@
 
   <section id="model">
     <div class="container">
+      <span id="creators"></span>
       <div class="section-eyebrow">How It Works</div>
-      <h2 class="section-title">Your Own Station, Run From One Console</h2>
-      <p class="section-lead">Agora gives organizations a fully branded, dedicated station on the same network that carries Agora itself — and the tools to run it.</p>
+      <h2 class="section-title">Two Ways to Be on Agora</h2>
+      <p class="section-lead">Share a show on the network, or run a station of your own.</p>
+      <div class="model-grid two-ways">
+        <div class="phase-card">
+          <h4>Air Your Show on Agora</h4>
+          <p>Made a film, a documentary, a teaching series, or a program with nowhere to air it? Agora's flagship channel is an outlet built for you, open to independent creators worldwide.</p>
+          <p style="margin-top:1.2rem;"><a href="/apply" class="btn">Apply to Air Your Show</a></p>
+        </div>
+        <div class="phase-card">
+          <h4>Get Your Own Station</h4>
+          <p>A fully branded, dedicated broadcast station on the same network that carries Agora itself. Your identity, your audience, running live 24/7 with no infrastructure for you to build or maintain.</p>
+          <p style="margin-top:1.2rem;"><a href="https://www.getyourstation.com" class="btn btn-alt">Get Your Station</a></p>
+        </div>
+      </div>
+      <p class="creator-note">Every application is reviewed by a person, and nothing airs without approval. We'll follow up to learn more about your work before setting up delivery.</p>
+      <video class="promo-video promo-wide" controls playsinline preload="none" poster="media/agora-creator-15s-16x9.jpg">
+        <source src="media/agora-creator-15s-16x9.mp4" type="video/mp4">
+      </video>
+      <video class="promo-video promo-tall" controls playsinline preload="none" poster="media/agora-creator-15s-9x16.jpg">
+        <source src="media/agora-creator-15s-9x16.mp4" type="video/mp4">
+      </video>
+      <p class="section-lead" style="margin-top:1rem; font-size:0.85rem; color:var(--text-faint);">Prefer email? <a href="mailto:kevin@peak-platforms.com" style="color:inherit;">kevin@peak-platforms.com</a></p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="director">
+    <div class="container">
+      <div class="section-eyebrow">The Director</div>
+      <h2 class="section-title">Run Your Broadcast From One Console</h2>
+      <p class="section-lead">A live director's console for real-time switching and graphics. Securely sign in from a PC, laptop or tablet, anywhere on Earth with an internet connection. Use it with your own station, or on its own.</p>
       <div class="model-grid">
         <div class="phase-card">
-          <h4>Your Station</h4>
-          <p>A fully branded, dedicated broadcast station — same infrastructure as Agora, your own identity and audience. <a href="https://www.getyourstation.com" style="color:var(--accent-orange); text-decoration:underline;">Get your own station →</a></p>
+          <h4>Switch and Produce</h4>
+          <p>Cut between cameras, run graphics and put the program on air in real time.</p>
         </div>
         <div class="phase-card">
-          <h4>Director</h4>
-          <p>A live director's console for real-time switching and graphics. Securely sign in from a PC, laptop or tablet, anywhere on Earth with an internet connection.</p>
-        </div>
-        <div class="phase-card">
-          <h4>Calls</h4>
+          <h4>Guests and Calls</h4>
           <p>Bring guests and remote contributors on air with video calls built right into the Director. No extra apps or accounts to manage.</p>
+        </div>
+        <div class="phase-card">
+          <h4>Record</h4>
+          <p>Record your program and download it when you're done.</p>
         </div>
       </div>
       <figure style="margin:3rem 0 0;">
@@ -429,44 +459,9 @@
 
   <section id="ecosystem">
     <div class="container">
-      <div class="section-eyebrow">The Ecosystem</div>
-      <h2 class="section-title">Agora Is the Destination. Everything Else Is the Onramp.</h2>
-      <p class="section-lead">Broadcasting starts with a camera and ends up live on a real network — the same infrastructure carrying every station from first stream to full production.</p>
-      <div class="channels-grid" style="margin-top:3rem;">
-        <div class="channel-card">
-          <h3>Capture</h3>
-          <p>Go live with anything that can stream: a phone, a camera, AI glasses, a drone or professional gear. If it outputs RTMP or HLS, it feeds straight into your station. We also build our own apps: an Android phone app and a smart-glasses app for Mentra AI camera glasses.</p>
-        </div>
-        <div class="channel-card">
-          <h3>Produce</h3>
-          <p>Multi-camera organizations step up to a live director's console for real-time switching, graphics, and a full production workflow.</p>
-        </div>
-        <div class="channel-card">
-          <h3>Broadcast</h3>
-          <p>Your station runs live, 24/7, on Agora's network — with no infrastructure for you to build or maintain.</p>
-        </div>
-      </div>
-      <p class="section-lead" style="margin-top:2.2rem;">Whether an organization arrives ready to go live on day one or grows into a full multi-camera production, Agora is the same network waiting at the other end.</p>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section id="creators">
-    <div class="container">
-      <div class="section-eyebrow">For Creators</div>
-      <h2 class="section-title">Have Content? Get It Aired.</h2>
-      <p class="section-lead">Agora isn't only for organizations building a station — it's a home for the storytellers, filmmakers, and ministries with something finished and ready to be seen. If you've made a film, a documentary, a teaching series, or a program with nowhere to air it, Agora's flagship channel is an outlet built for you.</p>
-      <p class="section-lead" style="margin-top:1.2rem;">We're opening submissions to independent creators worldwide. Tell us about your work, and we'll be in touch about getting it scheduled on Agora.</p>
-    <p class="section-lead" style="margin-top:2rem;"><a href="/apply" class="btn">Apply to Air Your Show</a></p>
-      <p class="creator-note">Every application is reviewed by a person, and nothing airs without approval. We'll follow up to learn more about your work before setting up delivery.</p>
-      <video class="promo-video promo-wide" controls playsinline preload="none" poster="media/agora-creator-15s-16x9.jpg">
-        <source src="media/agora-creator-15s-16x9.mp4" type="video/mp4">
-      </video>
-      <video class="promo-video promo-tall" controls playsinline preload="none" poster="media/agora-creator-15s-9x16.jpg">
-        <source src="media/agora-creator-15s-9x16.mp4" type="video/mp4">
-      </video>
-      <p class="section-lead" style="margin-top:1rem; font-size:0.85rem; color:var(--text-faint);">Prefer email? <a href="mailto:kevin@peak-platforms.com" style="color:inherit;">kevin@peak-platforms.com</a></p>
+      <div class="section-eyebrow">Go Live</div>
+      <h2 class="section-title">Go Live With Anything That Streams</h2>
+      <p class="section-lead">A phone, a camera, AI glasses, a drone or professional gear. If it outputs RTMP or HLS, it feeds straight into your station. We also build our own apps: an Android phone app and a smart-glasses app for Mentra AI camera glasses.</p>
     </div>
   </section>
 
