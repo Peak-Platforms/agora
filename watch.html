@@ -141,6 +141,8 @@
     <a class="btn" href="index.html#creators">Have content? Get it aired</a>
   </main>
 
+  <link rel="preconnect" href="https://live.agorabroadcasting.com" crossorigin>
+  <link rel="preconnect" href="https://live.xsen.fun:8443" crossorigin>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
   <script>
     (function () {
@@ -246,7 +248,14 @@
         startTimer = setTimeout(function () { if (video.paused || video.readyState < 3) showOffair(); }, 15000);
 
         if (window.Hls && Hls.isSupported()) {
-          hls = new Hls();
+          hls = new Hls({
+            liveSyncDurationCount: 2,      // start closer to live (default 3 segments back)
+            startFragPrefetch: true,       // begin fetching the first segment while the manifest finishes
+            maxBufferLength: 12,
+            manifestLoadingMaxRetry: 2,
+            levelLoadingMaxRetry: 2,
+            fragLoadingMaxRetry: 3
+          });
           hls.loadSource(SRC);
           hls.attachMedia(video);
           hls.on(Hls.Events.MANIFEST_PARSED, function () {
@@ -272,11 +281,15 @@
       video.addEventListener('playing', function () { hideStatus(); hideOffair(); });
 
       /* ---------- Boot: join first, then play ---------- */
-      join().then(function (result) {
+      // The stream starts loading immediately; the viewer counter runs alongside it
+      // (with a short timeout) instead of holding playback back. If the counter says
+      // the stream is full, the player is torn down by showCapacity().
+      showStatus('Connecting to the live stream\u2026');
+      start();
+      var joinTimeout = new Promise(function (res) { setTimeout(function () { res('error'); }, 4000); });
+      Promise.race([join(), joinTimeout]).then(function (result) {
         if (result === 'full') { showCapacity(); return; }
-        // 'ok' -> counted; 'error' -> counter unreachable, let them watch anyway
         if (result === 'ok') startHeartbeat();
-        start();
       });
     })();
   </script>
