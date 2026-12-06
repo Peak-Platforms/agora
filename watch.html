@@ -80,14 +80,13 @@
     .offair {
       position: absolute; inset: 0; display: none; flex-direction: column;
       align-items: center; justify-content: center; text-align: center;
-      padding: 1.5rem; background: radial-gradient(ellipse at 50% 30%, #0f1b30 0%, var(--navy) 70%);
+      padding: 1.5rem; background: #040810;
     }
     .offair.show { display: flex; }
-    .offair img { height: clamp(40px, 9vw, 72px); width: auto; margin-bottom: 1.2rem; opacity: 0.95; }
-    .offair h2 { font-size: clamp(1.1rem, 2.6vw, 1.6rem); font-weight: 700; margin-bottom: 0.5rem; }
-    .offair p { color: var(--text-muted); max-width: 440px; font-size: 0.95rem; }
-    .offair .offair-sub { margin-top: 0.9rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); }
-    .offair .btn { margin-top: 1.2rem; }
+    .offair { justify-content: flex-start; padding-top: 0.9rem; }
+    .offair img { position: relative; z-index: 1; align-self: flex-start; margin-left: 0.4rem; height: clamp(30px, 6vw, 48px); width: auto; opacity: 0.95; }
+    .offair .offair-globe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 0; background: transparent; pointer-events: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     /* On phones the 16:9 box is too short for the off-air message; let it grow while the slate shows */
     @media (max-width: 600px) { .player-wrap:has(.offair.show) { aspect-ratio: auto; min-height: 380px; } }
 
@@ -120,11 +119,9 @@
       <video id="player" controls playsinline muted autoplay></video>
       <div class="status" id="status" role="status">Connecting to the stream&hellip;</div>
       <div class="offair" id="offair" role="status">
+        <iframe class="offair-globe" id="offairGlobe" title="" aria-hidden="true" tabindex="-1" data-src="agora_home_globe.html"></iframe>
         <img src="agora-logo-1200px.png" alt="Agora Broadcasting Network">
-        <h2>We're off the air for now</h2>
-        <p>Agora isn't broadcasting at the moment. This page will start playing on its own as soon as we're back.</p>
-        <div class="offair-sub">Checking again every few seconds</div>
-        <a class="btn" href="https://x.com/agorabroadcast" target="_blank" rel="noopener">Follow Agora on X</a>
+        <span class="sr-only">Agora isn't broadcasting at the moment. This page will start playing on its own as soon as we're back.</span>
       </div>
       <div class="capacity" id="capacity" role="alert">
         <h2>We're at capacity right now</h2>
@@ -165,8 +162,12 @@
         document.getElementById('eyebrow').textContent = on ? 'Live Now' : 'Off Air';
         document.getElementById('liveDot').classList.toggle('off', !on);
       }
-      function showOffair() { status.classList.remove('show'); offair.classList.add('show'); setLabel(false); }
-      function hideOffair() { offair.classList.remove('show'); setLabel(true); if (startTimer) { clearTimeout(startTimer); startTimer = null; } }
+      var offairGlobe = document.getElementById('offairGlobe');
+      function showOffair() {
+        status.classList.remove('show'); offair.classList.add('show'); setLabel(false);
+        if (offairGlobe && !offairGlobe.getAttribute('src')) offairGlobe.setAttribute('src', offairGlobe.getAttribute('data-src'));
+      }
+      function hideOffair() { offair.classList.remove('show'); setLabel(true); if (offairGlobe) offairGlobe.removeAttribute('src'); if (startTimer) { clearTimeout(startTimer); startTimer = null; } }
 
       function showCapacity() {
         atCapacity = true;
