@@ -159,7 +159,7 @@
       function showStatus(msg) { status.textContent = msg; status.classList.add('show'); }
       function hideStatus() { status.classList.remove('show'); }
       function setLabel(on) {
-        document.getElementById('eyebrow').textContent = on ? 'Live Now' : 'Off Air';
+        document.getElementById('eyebrow').textContent = on ? 'Live Now' : '\u00a0';
         document.getElementById('liveDot').classList.toggle('off', !on);
       }
       var offairGlobe = document.getElementById('offairGlobe');
