@@ -289,6 +289,9 @@
     @media (max-width: 700px) { :root { --hdr: 68px; } }
     .bg-frame { inset: auto; top: var(--hdr); left: 50%; transform: translateX(-50%); height: calc(100% - var(--hdr)); width: min(100%, calc((100vh - var(--hdr)) * 2.05)); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); }
 
+    /* Fixed brand mark over the spinning globe */
+    .hero-mark{position:absolute;z-index:2;left:50%;top:calc(var(--hdr) + 3vh);transform:translateX(-50%);width:min(64vw,360px);height:auto;display:none;filter:drop-shadow(0 4px 18px rgba(0,0,0,.55));pointer-events:none}
+    @media (min-width:901px){.hero-mark{display:block;left:71vw;width:min(30vw,420px);top:calc(var(--hdr) + 4vh)}}
     /* Hero: on computers the text sits left and the globe right, so the AGORA label on the globe stays visible */
     @media (min-width: 901px) {
       .bg-frame { transform: translateX(-50%) translateX(21vw) !important; }
@@ -330,7 +333,8 @@
     <video class="bg-video" muted loop playsinline preload="none">
       <source src="https://storage.googleapis.com/xsenassets/Agora%20globe.mp4" type="video/mp4">
     </video>
-    <iframe class="bg-frame" src="agora_home_globe.html?still=4" title="" aria-hidden="true" tabindex="-1"></iframe>
+    <iframe class="bg-frame" src="agora_home_globe.html" title="" aria-hidden="true" tabindex="-1"></iframe>
+    <img class="hero-mark" src="images/agora-logo-mark.png" alt="" width="1200" height="215">
     <div class="bg-fallback"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
@@ -519,6 +523,16 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
+<script>
+(function(){
+  var f=document.querySelector('.bg-frame'),h=document.getElementById('hero');
+  if(!f||!h||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(en){
+    var w=f.contentWindow; if(!w)return;
+    w.postMessage(en[0].isIntersecting?'agora-play':'agora-pause','*');
+  },{threshold:0.05}).observe(h);
+})();
+</script>
 </body>
 </html>
 
