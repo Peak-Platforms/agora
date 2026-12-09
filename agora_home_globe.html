@@ -15,6 +15,9 @@ html,body{margin:0;height:100%;background:#02040a;overflow:hidden;cursor:auto}
 var P=new URLSearchParams(location.search);
 function num(k,d){return P.has(k)?Number(P.get(k)):d}
 var DPR=Math.min(window.devicePixelRatio||1,3),S0=Math.max(innerWidth/1920,innerHeight/1080),Q=P.has('q')?num('q',1):Math.min(1.6,Math.max(0.8,S0*DPR)), SPEED=num('speed',1), GLOW=num('glow',1), SPIN=num('spin',150), LINKS=num('links',1), STILL=P.has('still')?num('still',0):null;
+// Only spin on a desktop-class machine with a mouse; phones, tablets, low-power machines and data saver keep the still picture
+if(STILL===null&&!P.has('force')&&!(matchMedia('(hover:hover) and (pointer:fine)').matches&&(navigator.hardwareConcurrency||4)>=4&&!(navigator.connection&&navigator.connection.saveData)))STILL=4;
+if(STILL===null&&!P.has('q'))Q=Math.max(0.7,Q*0.7);
 var W=1920,H=1080, CX=960, CY=545, R=430;            // globe centre and radius on the 1920x1080 stage
 var TILT=0.42, ROLL=-0.30, TH0=1.69;                  // viewing angle of the Earth, and its starting turn (Texas facing us)
 var stage=document.getElementById('stage');
@@ -230,13 +233,24 @@ function overlay(t,Mi,Mv){
   }
 }
 
-var t0=performance.now(),LAST=0,MI0=mm(Rz(ROLL),Rx(TILT));
+var t0=performance.now(),LAST=0,MI0=mm(Rz(ROLL),Rx(TILT)),PAUSED=false,PAUSE_AT=0,COST=0,NF=0,ADAPT=num('adapt',1);
+// The page can pause the globe while it is scrolled out of view, so it costs nothing then
+addEventListener('message',function(e){
+  if(e.data==='agora-pause'&&!PAUSED){PAUSED=true;PAUSE_AT=performance.now()}
+  else if(e.data==='agora-play'&&PAUSED){PAUSED=false;t0+=performance.now()-PAUSE_AT;requestAnimationFrame(frame)}
+});
 function frame(now){
+  if(PAUSED&&STILL===null)return;
   if(STILL!==null&&gl&&TEXOK<2){requestAnimationFrame(frame);return}
-  if(STILL===null&&now-LAST<30){requestAnimationFrame(frame);return}LAST=now;
+  if(STILL===null&&now-LAST<62){requestAnimationFrame(frame);return}LAST=now;
   var t=STILL!==null?STILL:Math.max(0,(now-t0)/1000*SPEED),th=TH0+t*6.2832/SPIN,Mv=mm(MI0,Ry(th));
   drawGlobe(Mv);overlay(t,MI0,Mv);
-  if(STILL===null)requestAnimationFrame(frame);else window.__done=1;
+  if(STILL===null){
+    // Watch how many pictures per second this device really manages. If it falls well short, settle on the still picture.
+    if(NF===0)COST=now;NF++;
+    if(NF>=30){var avg=(now-COST)/29;window.__avg=avg;if(ADAPT&&avg>110){STILL=4;window.__settled=1}NF=0}
+    requestAnimationFrame(frame);
+  }else window.__done=1;
 }
 requestAnimationFrame(frame);
 </script></body></html>
